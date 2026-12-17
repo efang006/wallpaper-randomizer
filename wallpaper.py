@@ -1,4 +1,4 @@
-#/usr/bin/env python3
+#!/usr/bin/env python3
 
 import os
 import subprocess
@@ -6,30 +6,43 @@ from pathlib import Path
 import random
 import sys # Access to passed arguments
 
-# path = Path("/home/keej/Downloads/test")
-# path = Path("/home/keej/Downloads/GIFs")
+# =================================
+# Initiators
+# =================================
 
 # Confirms that a argument was passed. If not, selects a default folder to pick from.
 if(len(sys.argv) < 2): path = Path("/home/keej/Pictures/Wallpaper/cars")
-else: path = Path(sys.argv[1])
-# path = Path(sys.argv[1]) # sys.argv[0] is the file itself, so wallpaper-randomizer.py, so we need to access sys.argv[1]
+else: path = Path(sys.argv[1]) # sys.argv[0] is the Python file itself
 filelist = []
 
-# Given a path, adds each individual file to filelist
-def getFiles(path):
+# =================================
+# Helper Functions
+# =================================
+
+# getFiles(): Given a path, adds each individual file to filelist
+def getFiles(path): 
     for x in path.iterdir():
         file = path / x
         filelist.append(file)
 
-# Returns the current wallpaper via awww query
+# getCurrWallpaper(): Returns the current wallpaper via awww query and formats to match Path() call
 def getCurrWallpaper():
     currWallpaper = subprocess.run(["awww", "query"], capture_output=True, text=True)
-    return currWallpaper.stdout
+    return currWallpaper.stdout.partition("image:")[2].strip()
+
+# =================================
+# Main
+# =================================
 
 def main():
-    # print(getCurrWallpaper())
-    getFiles(path)
-    pick = random.randrange(len(filelist))
+    getFiles(path) # Parses through files given a directory and appends to filelist[]
+    
+    pick = random.randrange(len(filelist)) # Randomly selects an index within the directory
+    
+    # Repicks a photo from filelist[] if equivalent to current wallpaper
+    while(filelist[pick] == getCurrWallpaper()):
+        pick = random.randrange(len(filelist))
+
     # print(filelist[pick])
     subprocess.run(["awww", "img", filelist[pick]], capture_output = True)
 
