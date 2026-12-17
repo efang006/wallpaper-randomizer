@@ -28,7 +28,7 @@ def getFiles(path):
 # getCurrWallpaper(): Returns the current wallpaper via awww query and formats to match Path() call
 def getCurrWallpaper():
     currWallpaper = subprocess.run(["awww", "query"], capture_output=True, text=True)
-    return currWallpaper.stdout.partition("image:")[2].strip()
+    return Path(currWallpaper.stdout.partition("image:")[2].strip())
 
 # =================================
 # Main
@@ -38,7 +38,7 @@ def main():
     getFiles(path) # Parses through files given a directory and appends to filelist[]
     
     pick = random.randrange(len(filelist)) # Randomly selects an index within the directory
-    
+
     # Repicks a photo from filelist[] if equivalent to current wallpaper
     while(filelist[pick] == getCurrWallpaper()):
         pick = random.randrange(len(filelist))
