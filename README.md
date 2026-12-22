@@ -1,4 +1,6 @@
-# Purpose
+# wallpaper-randomizer
+
+## Purpose
 
 The purpose of this program is to parse through a directory of GIFs/images and to set them as the wallpaper. It should shuffle through the entire directory and transition through each image within a determined time.
 
