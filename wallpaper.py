@@ -10,8 +10,11 @@ import sys # Access to passed arguments
 # Initiators
 # =================================
 
+# Set home directory
+home = Path.home()
+
 # Confirms that a argument was passed. If not, selects a default folder to pick from.
-if(len(sys.argv) < 2): path = Path("/home/keej/Pictures/Wallpaper/cars")
+if(len(sys.argv) < 2): path = home / "Pictures" / "Wallpaper"
 else: path = Path(sys.argv[1]) # sys.argv[0] is the Python file itself
 filelist = []
 
@@ -21,9 +24,11 @@ filelist = []
 
 # getFiles(): Given a path, adds each individual file to filelist
 def getFiles(path): 
-    for x in path.iterdir():
-        file = path / x
-        filelist.append(file)
+    for x in path.rglob("*"):
+        if(x.is_file() & (x.suffix in {".jpg", ".png", ".gif"})):
+            file = path / x
+            print(file)
+            filelist.append(file)
 
 # getCurrWallpaper(): Returns the current wallpaper via awww query and formats to match Path() call
 def getCurrWallpaper():
