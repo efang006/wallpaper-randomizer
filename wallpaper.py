@@ -27,7 +27,7 @@ def getFiles(path):
     for x in path.rglob("*"):
         if(x.is_file() & (x.suffix in {".jpg", ".png", ".gif"})):
             file = path / x
-            print(file)
+            # print(file)
             filelist.append(file)
 
 # getCurrWallpaper(): Returns the current wallpaper via awww query and formats to match Path() call
